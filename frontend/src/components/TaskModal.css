@@ -1,0 +1,83 @@
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(30,27,46,0.45);
+  backdrop-filter: blur(6px);
+  z-index: 200; display: flex; align-items: center; justify-content: center;
+  padding: 20px; animation: overlay-in 0.18s ease;
+}
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); width: 100%; max-width: 500px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+  animation: modal-in 0.24s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes modal-in {
+  from { transform: translateY(20px) scale(0.97); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.modal-stripe { height: 3px; background: linear-gradient(90deg, var(--amber) 0%, var(--violet) 100%); }
+
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border-soft);
+}
+.modal-header-left { display: flex; align-items: center; gap: 12px; }
+.modal-header-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: var(--violet-bg); border: 1px solid var(--violet-border);
+  display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.modal-header-icon:hover { transform: scale(1.1) rotate(-5deg); }
+
+.modal-header-text h2 { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+.modal-header-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; font-weight: 500; }
+
+.modal-close {
+  background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); cursor: pointer; font-size: 14px;
+  transition: all 0.2s ease; flex-shrink: 0;
+}
+.modal-close:hover { background: var(--red-bg); color: var(--red); border-color: #fecaca; transform: scale(1.1); }
+
+.modal-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field-label { display: flex; align-items: center; justify-content: space-between; }
+.field-label span { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: -0.01em; }
+.field-hint { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+
+.field input, .field textarea {
+  background: var(--bg-surface); border: 1px solid var(--border-input);
+  border-radius: var(--radius-md); color: var(--text-primary);
+  font-family: var(--font-sans); font-size: 14px; padding: 10px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  resize: none; outline: none; width: 100%;
+}
+.field input:focus, .field textarea:focus {
+  border-color: var(--violet); box-shadow: 0 0 0 3px rgba(124,58,237,0.12); background: var(--bg-card);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+
+.status-selector { display: flex; gap: 8px; flex-wrap: wrap; }
+.status-chip {
+  padding: 7px 16px; border-radius: var(--radius-xl);
+  border: 1px solid var(--border); background: var(--bg-surface);
+  color: var(--text-secondary); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease;
+  display: flex; align-items: center; gap: 6px;
+}
+.status-chip:hover { background: var(--bg-hover); border-color: var(--violet-border); color: var(--violet); transform: translateY(-1px); }
+.status-chip.active[data-status="Pending"]     { background: var(--amber-bg);   border-color: var(--amber-border);   color: var(--amber-tag); }
+.status-chip.active[data-status="In Progress"] { background: var(--violet-bg);  border-color: var(--violet-border);  color: var(--violet-tag); }
+.status-chip.active[data-status="Completed"]   { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-tag); }
+
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 16px 24px 20px; border-top: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+}
